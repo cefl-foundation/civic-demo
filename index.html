@@ -442,21 +442,81 @@
           </div>
         </div>
 
-        <!-- Film position A: title on the left, film in the middle, words on the right -->
-        <div class="show show-a">
+        <!-- Two films side by side: the title and the first words above them, then the Hub's film and the film of Page to Portfolio -->
+        <div class="show show-pair">
           <div class="show-title">
             <p class="label">Weeks 6 to 8 · Web development</p>
             <h3>Working in an international team</h3>
           </div>
-          <figure class="film">
-            <video controls muted loop playsinline preload="none" poster="assets/films/web-task-drone.jpg" width="1600" height="1200" aria-label="Film with no sound: the web task Links, images and lists on the Tech Practice Hub, from the task card to a green checklist.">
-              <source src="assets/films/web-task-drone.mp4" type="video/mp4">
-              <a href="assets/films/web-task-drone.mp4">Open the film (MP4, 1.8 MB)</a>
-            </video>
-          </figure>
           <div class="show-words">
             <p>Students get a link to a small page, customised for them, that introduces how an international team of engineers works. They learn the language of that teamwork, and real skills with it: talking to the team through remote tools such as Slack, using a project board, and sharing files through GitHub.</p>
-            <p>The page is a robotics club’s, and it links to the University’s own Shorts from Computer Science: <a href="https://www.youtube.com/shorts/GFr7eIgJTuI" target="_blank" rel="noopener">Go2, the robot dog<span class="visually-hidden"> (a YouTube Short, opens in a new tab)</span></a> and <a href="https://www.youtube.com/shorts/hPcvy42bEQQ" target="_blank" rel="noopener">Nao, the humanoid robot<span class="visually-hidden"> (a YouTube Short, opens in a new tab)</span></a>. Students see where the club’s ideas lead.</p>
+          </div>
+
+          <!-- On the left: in the computer room, on the Hub -->
+          <div class="pair-item">
+            <p class="pair-tag"><span>In the computer room</span><span class="visually-hidden">:</span> Tech Practice Hub</p>
+            <figure class="film">
+              <video controls muted loop playsinline preload="none" poster="assets/films/web-task-drone.jpg" width="1600" height="1200" aria-label="Film with no sound: the web task Links, images and lists on the Tech Practice Hub, from the task card to a green checklist.">
+                <source src="assets/films/web-task-drone.mp4" type="video/mp4">
+                <a href="assets/films/web-task-drone.mp4">Open the film (MP4, 1.8 MB)</a>
+              </video>
+            </figure>
+            <div class="pair-words">
+              <p>The page is a robotics club’s, and it links to the University’s own Shorts from Computer Science:</p>
+              <!-- The two robots. Each tile is one link: a small drawing, the name, and a play button. -->
+              <ul class="robots">
+                <li>
+                  <a href="https://www.youtube.com/shorts/GFr7eIgJTuI" target="_blank" rel="noopener">
+                    <svg class="robot-pic" viewBox="0 0 56 48" aria-hidden="true" focusable="false">
+                      <g fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+                        <g opacity=".5"><path d="M20.5 26 l-4 8 l3 9"/><path d="M38 26 l-4 8 l3 9"/></g>
+                        <path d="M14 26 l-4 8 l3 9"/><path d="M31.5 26 l-4 8 l3 9"/>
+                      </g>
+                      <rect x="8" y="16" width="33" height="12" rx="5" fill="currentColor"/>
+                      <path d="M36 18 l6.5 -9.5 h8 a2.5 2.5 0 0 1 2.5 2.5 v4.5 a2.5 2.5 0 0 1 -2.5 2.5 h-8.5 z" fill="currentColor"/>
+                      <rect class="robot-eye" x="45" y="11.2" width="5.5" height="3" rx="1.5"/>
+                    </svg>
+                    <span class="robot-words"><b>Go2</b><span class="visually-hidden">,</span> <span class="robot-what">the robot dog</span><span class="visually-hidden"> (a YouTube Short, opens in a new tab)</span></span>
+                    <span class="robot-play" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M9 6.5 v11 l9 -5.5 z" fill="currentColor"/></svg></span>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://www.youtube.com/shorts/hPcvy42bEQQ" target="_blank" rel="noopener">
+                    <svg class="robot-pic" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+                      <g fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M17.5 23.5 l-6 4.5 v6"/><path d="M30.5 23.5 l6 4.5 v6"/>
+                        <path d="M20.5 33 v10 h-3.5"/><path d="M27.5 33 v10 h3.5"/><path d="M24 16 v5"/>
+                      </g>
+                      <rect x="15.5" y="5" width="17" height="12" rx="4.5" fill="currentColor"/>
+                      <rect x="16.5" y="20.5" width="15" height="13.5" rx="3.5" fill="currentColor"/>
+                      <rect class="robot-eye" x="19" y="9.2" width="10" height="3.4" rx="1.7"/>
+                    </svg>
+                    <span class="robot-words"><b>Nao</b><span class="visually-hidden">,</span> <span class="robot-what">the humanoid robot</span><span class="visually-hidden"> (a YouTube Short, opens in a new tab)</span></span>
+                    <span class="robot-play" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M9 6.5 v11 l9 -5.5 z" fill="currentColor"/></svg></span>
+                  </a>
+                </li>
+              </ul>
+              <p>Students see how they could contribute to the University themselves, for example by building the website for a real robotics club.</p>
+            </div>
+          </div>
+
+          <!-- On the right: at home, on Page to Portfolio -->
+          <div class="pair-item">
+            <p class="pair-tag"><span>At home</span><span class="visually-hidden">:</span> Page to Portfolio</p>
+            <figure class="film">
+              <video controls muted loop playsinline preload="none" poster="assets/films/page-to-portfolio.jpg" width="1600" height="1200" aria-label="Film with no sound: Page to Portfolio, our site for home tasks. Its home page with the map of tracks, the list of tasks on the Solo track, then the task Links, where two links are typed and the four goals turn to Done.">
+                <source src="assets/films/page-to-portfolio.mp4" type="video/mp4">
+                <a href="assets/films/page-to-portfolio.mp4">Open the film (MP4, 0.9 MB)</a>
+              </video>
+            </figure>
+            <div class="pair-words">
+              <p>Page to Portfolio is our site for home tasks: about 15 minutes at a time, and one real website at the end. Every task leaves something to show an employer:</p>
+              <ul class="takeaways">
+                <li>A page</li>
+                <li>A commit</li>
+                <li>A profile</li>
+              </ul>
+            </div>
           </div>
         </div>
       </div>

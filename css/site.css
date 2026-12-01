@@ -4585,6 +4585,171 @@ a[target="_blank"]::after {
   font-size: 0.95rem;
 }
 
+/* Part 2, weeks 6 to 8: two films side by side (a "show-pair"). The title
+   and the first words sit above them. Each film has a small black tag over
+   it and its own words under it. These rules start with .from-police, the
+   box part 2 sits in, so that they win over the rules for the other shows
+   in section 3. The films keep the frame those rules give them. */
+.from-police .show-pair {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(1.5rem, 3vw, 2.25rem) clamp(1.25rem, 3vw, 2.5rem);
+}
+
+/* The navy line over the title is only as wide as the headline needs. */
+.from-police .show-pair > .show-title {
+  max-width: 21rem;
+}
+
+/* The first words start level with the small red line of the title. */
+.from-police .show-pair > .show-words {
+  padding-top: 1.25rem;
+}
+
+.from-police .pair-item {
+  display: grid;
+  align-content: start;
+  gap: 0.85rem;
+}
+
+/* The tag over each film: where it happens, on black, then the site's name. */
+.from-police .pair-tag {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.65rem;
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.from-police .pair-tag > span:first-child {
+  padding: 0.28rem 0.6rem 0.22rem;
+  background: var(--black);
+  color: var(--white);
+}
+
+.from-police .pair-words p {
+  margin: 0 0 0.75rem;
+}
+
+.from-police .pair-words > :last-child {
+  margin-bottom: 0;
+}
+
+/* The two robots. Each is one link that looks like a tile: a small drawing,
+   the name, and a red play button. They sit two to a row when there is room
+   for both, and one under the other when there is not. */
+.from-police .robots {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 0.75rem;
+  margin: 0 0 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+/* Each tile fills its place in the row, so the two are always the same
+   height, even if the words in one of them need a second line. */
+.from-police .robots li {
+  display: grid;
+}
+
+.from-police .robots a {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 4.5rem;
+  padding: 0.55rem 0.7rem 0.55rem 0.65rem;
+  background: var(--black);
+  color: var(--white);
+  text-decoration: none;
+}
+
+/* A tile has its play button, so it does not need the small arrow that
+   other links to a new tab get. */
+.from-police .robots a::after {
+  content: none;
+}
+
+.from-police .robots a:hover,
+.from-police .robots a:focus-visible {
+  background: var(--maroon);
+}
+
+.from-police .robot-pic {
+  display: block;
+  width: auto;
+  height: 2.9rem;
+}
+
+/* The robot's eye is a hole: it takes the colour of the tile behind it. */
+.from-police .robot-eye {
+  fill: var(--black);
+}
+
+.from-police .robots a:hover .robot-eye,
+.from-police .robots a:focus-visible .robot-eye {
+  fill: var(--maroon);
+}
+
+.from-police .robot-words b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.from-police .robot-what {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.from-police .robot-play {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--red);
+  color: var(--white);
+}
+
+.from-police .robot-play svg {
+  width: 1.35rem;
+  height: 1.35rem;
+}
+
+/* What a task leaves behind: three tags with a black outline, like the
+   three facts in the opening. */
+.from-police .takeaways {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.from-police .takeaways li {
+  padding: 0.22rem 0.6rem 0.2rem;
+  border: 2px solid var(--black);
+  background: var(--white);
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
 /* Part 3, the smart fridge: the drawing on the left, the words and the
    code on the right, the other way round from the terminal above it. */
 .fridge-show {
@@ -6423,6 +6588,16 @@ a[target="_blank"]::after {
   .swap,
   .gap-figures {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Part 2's two films go one under the other, and the first words close
+     up under the title. */
+  .from-police .show-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .from-police .show-pair > .show-words {
+    padding-top: 0;
   }
 
   .swap-arrows {

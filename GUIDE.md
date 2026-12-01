@@ -6,9 +6,9 @@ This page is built like the earlier prototype pages: plain HTML, CSS and JavaScr
 
 | File | Job | Lines |
 | --- | --- | --- |
-| `index.html` | The words and their order | about 1,250 |
-| `css/site.css` | The look | about 6,000 |
-| `js/page.js` | The notes switch, starting the films, marking the current tab | about 210 |
+| `index.html` | The words and their order | about 1,450 |
+| `css/site.css` | The look | about 6,800 |
+| `js/page.js` | The notes switch, starting the films, marking the current tab | about 260 |
 
 ## 2. `index.html`: one page made of parts
 
@@ -116,6 +116,42 @@ The contacts are three cards in `<ul class="contact-cards">`, in this order: Kat
 
 The picture is a stage (`<div class="watch-stage">`) with five layers placed on it with `position: absolute`: a pale plum circle, a laptop drawn with CSS with the Hub's film on its screen, the person seen from behind (an SVG), a plant (an SVG), and the desk. The person comes after the laptop in the HTML, so the browser draws it in front.
 
+### Two films side by side in part 2
+
+The last block of part 2, "Working in an international team", shows two films next to each other: the Hub's web task on the left, and Page to Portfolio, our site for home tasks, on the right. Like the other films it is a "show", with a second class, `show-pair`:
+
+```html
+<div class="show show-pair">
+  <div class="show-title"> ... the small red line and the headline ... </div>
+  <div class="show-words"> ... the first paragraph ... </div>
+
+  <div class="pair-item">
+    <p class="pair-tag"><span>In the computer room</span> ... Tech Practice Hub</p>
+    <figure class="film"> ... the film of the Hub's web task ... </figure>
+    <div class="pair-words">
+      <p> ... a sentence that ends with a colon ... </p>
+      <ul class="robots"> ... two tiles: Go2 and Nao ... </ul>
+      <p> ... the last sentence ... </p>
+    </div>
+  </div>
+
+  <div class="pair-item">
+    <p class="pair-tag"><span>At home</span> ... Page to Portfolio</p>
+    <figure class="film"> ... the film of Page to Portfolio ... </figure>
+    <div class="pair-words">
+      <p> ... a sentence that ends with a colon ... </p>
+      <ul class="takeaways"> ... three tags ... </ul>
+    </div>
+  </div>
+</div>
+```
+
+The show is a grid with two columns, and its four pieces fall into place by their order: the title, the first words, the left film, the right film. On tablets and phones the grid has one column, in the same order.
+
+Each robot tile is one link to a University Short on YouTube, and it opens in a new tab. Inside the `<a>` there are three things: a small drawing (`<svg class="robot-pic">`), the words (`<span class="robot-words">`, with the name in `<b>` and what it is in `<span class="robot-what">`), and the red play button (`<span class="robot-play">`). The drawings are plain pictures of a four-legged robot and a two-legged robot, drawn in code. They are not pictures of the real Go2 and Nao. Screen readers skip the drawing and the button (`aria-hidden="true"`) and read the link as "Go2, the robot dog (a YouTube Short, opens in a new tab)": the comma and the words in brackets are in the page but hidden from sight (`class="visually-hidden"`).
+
+The two films take turns, so only one moves at a time: see section 4.
+
 ### The three prototype tasks in part 5
 
 On the right of each pair in part 5 is a task that is not on the Hub yet. It is built in HTML, not a picture, so its words stay sharp at any size and can be edited:
@@ -203,7 +239,7 @@ The other parts work exactly as on the earlier pages: headlines in two halves (`
 | 1. Colours and fonts | Every colour of every earlier page, in one `:root`, and the headline font |
 | 2. Basics | The black strip, the red menu, buttons, headlines, notes: shared by all parts |
 | 3. The parts, page by page | Four blocks, one per earlier page |
-| 4. What this page adds | The short opening line, the opening's bold line, its three fact tags, the “Short on time?” link under them and its list of who it could reach, the curved label over its arch, the “What we could stand for” band after the opening, someone at a laptop and the films on laptops, the two groups and the pictures of the five people, the smart fridge, the three prototype tasks on tablets and the two columns of next ones in part 5, the five counts and five tiles in part 6, the road in part 9 (and the old number boxes, kept but not used), the film and the three ways on in part 10, the guided task, the “Who offers what” box in part 13, the two big names in part 14, the “Not me. Maybe me.” band before part 16, the arch picture, cards and contacts in part 16, the skyline, the footer |
+| 4. What this page adds | The short opening line, the opening's bold line, its three fact tags, the “Short on time?” link under them and its list of who it could reach, the curved label over its arch, the “What we could stand for” band after the opening, someone at a laptop and the films on laptops, the two films side by side with the robot tiles in part 2, the two groups and the pictures of the five people, the smart fridge, the three prototype tasks on tablets and the two columns of next ones in part 5, the five counts and five tiles in part 6, the road in part 9 (and the old number boxes, kept but not used), the film and the three ways on in part 10, the guided task, the “Who offers what” box in part 13, the two big names in part 14, the “Not me. Maybe me.” band before part 16, the arch picture, cards and contacts in part 16, the skyline, the footer |
 | 5. Small screens | For the parts this page adds, and the menu on one sliding row on phones |
 
 In section 3 every rule starts with its page's box name:
@@ -303,6 +339,8 @@ On a phone the eight tabs would fill three rows above the opening. The last bloc
 
 The same file as on the earlier pages, with a new title in its first comment. It finds every film and every tab on the page by itself, so it needs no changes when parts are added or removed. This page has no notes button in its footer and no working notes, so the script simply skips that job.
 
+Since 1 December, two films that sit side by side take turns, so that only one moves at a time. This is in the films part of the file (`startFilms`). The script looks for every `show-pair` with two films in it, and notes each film's neighbour in `neighbourOf`. When both are in view, the left one plays first and the right one waits. A film normally starts again by itself when it reaches its end (`loop`), and then it never tells the page that it has ended. So for these two the script switches `loop` off and listens for the `ended` event instead: at the end of its turn a film starts its neighbour, and if the neighbour is not waiting (it is off the screen, or the visitor paused it by hand) the film plays again itself. If the film that is playing scrolls out of view, the waiting one starts. A film the visitor paused by hand is left alone, as before. People who ask their device for less motion still get still pictures with a play button, and for them both films loop like the others.
+
 Since 21 November the menu part (section 3 of the file, `startMenu`) can mark one tab for more than one part of the page. A tab's own part is the one in its `href`; any others are named in `data-also`, with spaces between them. The script makes a list, `places`, of every part with the number of its tab. As you scroll, `mark()` looks for the parts whose top has passed the reading line, a third of the way down the window, and takes the one nearest to that line: that is the part being read, so its tab is marked. Before, the script simply took the last tab in the menu whose part had passed the line, which only works when every part has its own tab, in page order.
 
 ## 5. How to change things
@@ -339,6 +377,20 @@ Since 21 November the menu part (section 3 of the file, `startMenu`) can mark on
 - **`data-also`** names other parts the tab stands for, so it is marked while you read them too: "Local people" for the paths for local adults (part 13), and "Who we are" for the "Not me. Maybe me." band. Several ids go in one `data-also`, with spaces between them.
 - **Keep the tabs in page order**, so the menu reads in the same order as the page.
 - **To add a tab,** copy a whole `<a …>…</a>` line, paste it in its place in the order, and change its words and `href`. Then check that the tabs still fit on one line on a laptop: if not, make `--tab-pad` smaller (section 3 of this guide).
+
+### Change the two films in part 2
+
+**Where:** `index.html`, in part 2, under the comment `Two films side by side`. Its pieces are set out in section 2 of this guide.
+
+- **The words.** Edit them as you would any sentence. The sentence above the robot tiles and the sentence above the three tags each end with a colon, because the tiles and the tags finish them.
+- **The tags over the films.** Each is a `<p class="pair-tag">`. The words inside its first `<span>` are on black, and the name after it is plain. Type both in normal capitals: the stylesheet turns them into capitals.
+- **A robot tile.** To change where a tile goes, change its `href`. To change its words, change the name between `<b>` and `</b>` and the words in `<span class="robot-what">`. Keep them short, because a tile is narrow. For a third robot, copy one whole `<li> … </li>` and paste it after the last one.
+- **The three tags.** Each is one `<li>` in `<ul class="takeaways">`. Add or remove a line to add or remove a tag.
+- **A film.** The films are `assets/films/web-task-drone.mp4` and `assets/films/page-to-portfolio.mp4`. Each has a still picture of its first moment with the same name (`.jpg`), which shows before the film starts. To replace a film, save the new film and its picture over the old ones, 1600 by 1200 pixels (4 to 3) and with no sound. Then update two things on its `<video>`: the description in `aria-label`, and the size in "Open the film (MP4, 0.9 MB)".
+- **Both films playing at once.** In `js/page.js`, in `startFilms`, delete the block that starts with `document.querySelectorAll(".show-pair")`, down to its closing `});`. Each film then behaves like the other films on the page.
+- **One film again.** Delete the second `<div class="pair-item">`, from the comment `On the right` down to its closing `</div>`. The Hub's film keeps the left half, and the right half stays empty.
+
+**The look:** `css/site.css`, section 4, straight after the rules for the laptop in part 2 (`.hub-still figcaption`). The rules start with `.from-police .show-pair`, `.pair-`, `.robots`, `.robot-` and `.takeaways`. The tiles are black with white words (WCAG AAA: 21:1) and turn maroon under the mouse or the keyboard (10.8:1). The rule that puts the two films one under the other on tablets and phones is in section 5.
 
 ### Change a prototype task in part 5
 

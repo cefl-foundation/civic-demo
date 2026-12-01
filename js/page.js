@@ -11,8 +11,9 @@
 
   2. The films. Each film starts when it scrolls into view and pauses when
      it scrolls away. The films have no sound, so browsers allow this.
-     People who ask their device for less motion get a still picture with a
-     play button instead.
+     Two films that sit side by side take turns, so only one moves at a
+     time. People who ask their device for less motion get a still picture
+     with a play button instead.
 
   3. The menu. The red tab for the part of the page you are reading is
      marked, as the tab for the current page is marked on the Hub.
@@ -82,19 +83,54 @@
     // tell the script's pause from the visitor's.
     const pausedByPage = new WeakSet();
 
+    // Two films side by side (a "show-pair" in index.html) take turns.
+    // "neighbourOf" gives a film the one next to it, and "onScreen" holds
+    // the films that are in view at this moment.
+    const neighbourOf = new Map();
+    const onScreen = new WeakSet();
+    document.querySelectorAll(".show-pair").forEach(function (pair) {
+      const two = pair.querySelectorAll("video");
+      if (two.length === 2) {
+        neighbourOf.set(two[0], two[1]);
+        neighbourOf.set(two[1], two[0]);
+        // The end of one film is the signal for the other, and a film that
+        // loops never ends. So these two do not loop by themselves: the
+        // "ended" listener below starts the next one.
+        two[0].loop = false;
+        two[1].loop = false;
+      }
+    });
+
+    // Is this film waiting for its turn? Yes if it is in view and standing
+    // still, and the visitor did not pause it by hand.
+    function isWaiting(film) {
+      return Boolean(film) && onScreen.has(film) && film.paused && !pausedByVisitor.has(film);
+    }
+
     // The observer calls this function whenever a film passes the point
     // where 60% of it is on the screen, in either direction.
     const watcher = new IntersectionObserver(
       function (entries) {
         entries.forEach(function (entry) {
           const film = entry.target;
+          const neighbour = neighbourOf.get(film);
           if (entry.isIntersecting) {
-            if (!pausedByVisitor.has(film)) {
+            onScreen.add(film);
+            // A film with a neighbour that is playing waits for its turn.
+            const neighbourIsPlaying = Boolean(neighbour) && !neighbour.paused;
+            if (!pausedByVisitor.has(film) && !neighbourIsPlaying) {
               play(film);
             }
-          } else if (!film.paused) {
-            pausedByPage.add(film);
-            film.pause();
+          } else {
+            onScreen.delete(film);
+            if (!film.paused) {
+              pausedByPage.add(film);
+              film.pause();
+            }
+            // This film has left the screen, so a waiting neighbour starts.
+            if (isWaiting(neighbour)) {
+              play(neighbour);
+            }
           }
         });
       },
@@ -103,6 +139,9 @@
 
     films.forEach(function (film) {
       film.addEventListener("pause", function () {
+        if (film.ended) {
+          return; // the film reached its end: nobody paused it
+        }
         if (pausedByPage.has(film)) {
           pausedByPage.delete(film);
         } else {
@@ -112,6 +151,19 @@
       film.addEventListener("play", function () {
         pausedByVisitor.delete(film);
       });
+      if (neighbourOf.has(film)) {
+        // At the end of its turn a film hands over to its neighbour. If
+        // the neighbour is not waiting, the film plays again itself.
+        // play() starts a film that has ended from its beginning.
+        film.addEventListener("ended", function () {
+          const neighbour = neighbourOf.get(film);
+          if (isWaiting(neighbour)) {
+            play(neighbour);
+          } else if (onScreen.has(film)) {
+            play(film);
+          }
+        });
+      }
       watcher.observe(film);
     });
   }
